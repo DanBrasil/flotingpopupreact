@@ -1,0 +1,35 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'  # roda quando voce empurra qualquer tag comecando com "v" (ex: v0.1.1)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write  # necessario pra provenance (selo de "veio do GitHub Actions")
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # - name: Rodar testes
+      #   run: npm test
+      # (descomente quando tiver testes)
+
+      - name: Publicar no npm
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

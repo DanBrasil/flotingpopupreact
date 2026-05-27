@@ -1,0 +1,35 @@
+{
+  "name": "popup-flutuante-react",
+  "private": false,
+  "version": "0.1.0",
+  "description": "Componente e hook React pra colocar qualquer conteudo numa janela picture-in-picture flutuante.",
+  "type": "module",
+  "main": "src/PictureInPicture.jsx",
+  "files": [
+    "src/PictureInPicture.jsx"
+  ],
+  "keywords": [
+    "react",
+    "picture-in-picture",
+    "pip",
+    "floating-window",
+    "document-pip"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}
